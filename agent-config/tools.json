@@ -1,0 +1,82 @@
+[
+  {
+    "name": "get_hours",
+    "description": "Visszaadja a rendelő nyitvatartását (opcionálisan egy adott napra), és azt, hogy most nyitva van-e.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "day": {
+          "type": "string",
+          "enum": [
+            "hetfo",
+            "kedd",
+            "szerda",
+            "csutortok",
+            "pentek",
+            "szombat",
+            "vasarnap"
+          ],
+          "description": "Opcionális nap ékezet nélkül, pl. 'szombat' vagy 'csutortok'."
+        }
+      }
+    }
+  },
+  {
+    "name": "book_appointment",
+    "description": "Előzetes időpontfoglalás rögzítése. Csak akkor hívd, ha megvan a név, a telefonszám és a preferált nap, és a hívó megerősítette.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "A hívó teljes neve."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Visszahívható telefonszám, pl. +36 30 123 4567."
+        },
+        "preferred_day": {
+          "type": "string",
+          "description": "Preferált nap és napszak szabad szöveggel, pl. 'kedd délelőtt'."
+        },
+        "service": {
+          "type": "string",
+          "description": "Kért kezelés, pl. fogkőlevétel, tömés, fogfehérítés, fogszabályozás konzultáció."
+        },
+        "note": {
+          "type": "string",
+          "description": "Rövid megjegyzés (nem egészségügyi részlet)."
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "preferred_day"
+      ]
+    }
+  },
+  {
+    "name": "transfer_to_human",
+    "description": "Visszahívási kérés rögzítése egy kollégának, ha a kérdést nem tudod megválaszolni, vagy a hívó emberrel szeretne beszélni.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "description": "Röviden, miért kell kolléga."
+        },
+        "name": {
+          "type": "string",
+          "description": "A hívó neve, ha ismert."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Visszahívható telefonszám, ha ismert."
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    }
+  }
+]
