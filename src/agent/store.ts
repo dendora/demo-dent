@@ -14,7 +14,10 @@ export interface LogEntry {
 const memory: LogEntry[] = [];
 
 function logPath() {
-  return path.resolve(process.cwd(), process.env.BOOKINGS_LOG_PATH || "data/bookings.jsonl");
+  return path.resolve(
+    /*turbopackIgnore: true*/ process.cwd(),
+    process.env.BOOKINGS_LOG_PATH || "data/bookings.jsonl",
+  );
 }
 
 /**
