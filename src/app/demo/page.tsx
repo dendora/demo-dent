@@ -108,10 +108,10 @@ export default async function DemoPage(props: PageProps<"/demo">) {
             </div>
 
             <Card className="border-teal-200 bg-white/80 shadow-lg shadow-teal-900/5">
-              <CardContent className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <CardContent className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
                 <div>
                   <p className="text-sm font-medium uppercase tracking-wide text-teal-700">Hívd most</p>
-                  <PhoneNumber number={phoneNumber} href={telHref} className="text-4xl sm:text-5xl" />
+                  <PhoneNumber number={phoneNumber} href={telHref} className="text-3xl sm:text-4xl xl:text-5xl" />
                   {!phoneNumber && (
                     <p className="mt-1 max-w-sm text-xs text-muted-foreground">
                       A demó szám a Twilio + Vapi bekötés után jelenik meg itt. Addig hívd Annát a böngészőből
@@ -183,7 +183,7 @@ export default async function DemoPage(props: PageProps<"/demo">) {
 
 function PhoneNumber({ number, href, className }: { number: string; href?: string; className?: string }) {
   const text = number || PLACEHOLDER_NUMBER;
-  const classes = cn("block font-mono font-bold tracking-tight text-foreground", !number && "text-foreground/40", className);
+  const classes = cn("block whitespace-nowrap font-mono font-bold tracking-tight text-foreground", !number && "text-foreground/40", className);
   return href ? (
     <a href={href} className={cn(classes, "hover:text-teal-700")}>
       {text}
