@@ -59,15 +59,15 @@ export interface DemoConsoleProps {
 }
 
 const TOOL_META: Record<string, { label: string; icon: typeof Wrench }> = {
-  book_appointment: { label: "book_appointment", icon: CalendarCheck },
-  get_hours: { label: "get_hours", icon: Clock },
-  transfer_to_human: { label: "transfer_to_human", icon: PhoneForwarded },
+  book_appointment: { label: "Időpontkérés", icon: CalendarCheck },
+  get_hours: { label: "Nyitvatartás", icon: Clock },
+  transfer_to_human: { label: "Visszahívás", icon: PhoneForwarded },
 };
 
 function summarizeTool(event: ToolEvent): string {
   const r = event.result;
-  if (event.name === "book_appointment") return r.ok ? `foglalás rögzítve · ${r.bookingId}` : `hiba: ${r.error}`;
-  if (event.name === "transfer_to_human") return `visszahívás kérve · ${r.ticketId}`;
+  if (event.name === "book_appointment") return r.ok ? "rögzítve" : `hiba: ${r.error}`;
+  if (event.name === "transfer_to_human") return r.ok ? "kérés rögzítve" : `hiba: ${r.error}`;
   if (event.name === "get_hours") return r.isOpenNow ? "most nyitva" : "most zárva";
   return "kész";
 }
@@ -83,7 +83,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
   const [items, setItems] = useState<Item[]>([]);
   const [session, setSession] = useState<Session>("idle");
   const [phase, setPhase] = useState<Phase>("connecting");
-  const [engine, setEngine] = useState<Engine>(vapi ? "vapi" : "browser");
+  const engine: Engine = vapi ? "vapi" : "browser";
   const [interim, setInterim] = useState("");
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
@@ -230,7 +230,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
       sttBrokenRef.current = true;
       setError(
         err.message === "not-allowed"
-          ? "Nincs mikrofon-engedély. Engedélyezd a böngészőben, vagy írd be, amit mondanál."
+          ? "A böngésző nem engedélyezi a mikrofon használatát. Engedélyezd, vagy írd be, amit mondanál."
           : `Beszédfelismerési hiba (${err.message}). Írd be, amit mondanál – Anna hangosan válaszol.`,
       );
       return typed;
@@ -323,7 +323,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
           }
         }
         if (message.type === "tool-calls" || message.type === "function-call") {
-          addItem({ kind: "tool", name: "vapi", summary: "eszközhívás a szerveren" });
+          addItem({ kind: "tool", name: "vapi", summary: "feldolgozás folyamatban" });
           setTimeout(() => window.dispatchEvent(new Event("bookings:refresh")), 1500);
         }
       });
@@ -332,7 +332,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
       });
       client.on("error", (err: unknown) => {
         const msg = (err as { error?: { message?: string }; message?: string })?.error?.message ?? (err as Error)?.message;
-        setError(`Vapi hiba: ${msg ?? "ismeretlen"}. Ellenőrizd a kulcsokat, vagy válts böngészős módra.`);
+        setError(`Hívási hiba: ${msg ?? "ismeretlen hiba"}. Bontsd a hívást, majd próbáld újra.`);
       });
       await client.start(vapi.assistantId);
     } catch (err) {
@@ -378,21 +378,22 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
   const phaseLabel: Record<Phase, string> = {
     connecting: "Kapcsolás…",
     speaking: "Anna beszél",
-    listening: "Hallgatlak…",
+    listening: "Anna figyel…",
     thinking: "Anna gondolkodik…",
     typing: "Írd be, amit mondanál",
   };
 
   return (
     <div className={cn("flex flex-col gap-4", className)}>
-      <div className="relative mx-auto w-full max-w-[400px] rounded-[2.6rem] bg-zinc-900 p-2.5 shadow-2xl shadow-teal-900/25">
-        <div className="flex h-[640px] max-h-[78svh] min-h-[520px] flex-col overflow-hidden rounded-[2.1rem] bg-white">
+      {/* The phone keeps the dark palette: scoped .dark re-maps the theme tokens inside it. */}
+      <div className="dark relative mx-auto w-full max-w-[380px] rounded-[2.75rem] bg-[#050908] p-2.5 text-foreground shadow-[0_40px_100px_-30px_rgb(11_20_18/0.5)] ring-1 ring-black/10">
+        <div className="flex h-[640px] max-h-[78svh] min-h-[520px] flex-col overflow-hidden rounded-[2.2rem] bg-[#0e1816]">
           {/* Call header */}
-          <div className="flex items-center gap-3 border-b bg-gradient-to-b from-teal-50 to-white px-5 pb-3 pt-5">
-            <div className="relative flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 text-lg font-semibold text-white">
+          <div className="flex items-center gap-3 border-b border-white/5 px-5 pb-3 pt-6">
+            <div className="relative flex size-11 items-center justify-center rounded-full bg-gradient-to-br from-[#86e3c8] to-[#3fae93] font-display text-lg text-[#0b1412]">
               A
               {inCall && phase === "speaking" && (
-                <span className="absolute inset-0 animate-ping rounded-full bg-teal-400/40" />
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary/30" />
               )}
             </div>
             <div className="min-w-0 flex-1">
@@ -402,7 +403,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
             <span
               className={cn(
                 "rounded-full px-2.5 py-1 font-mono text-xs",
-                inCall ? "bg-emerald-100 text-emerald-800" : "bg-muted text-muted-foreground",
+                inCall ? "bg-emerald-400/15 text-emerald-300" : "bg-white/5 text-muted-foreground",
               )}
             >
               {inCall ? (phase === "connecting" ? "csörög…" : formatElapsed(elapsed)) : session === "chat" ? "chat" : session === "ended" ? "vége" : "elérhető"}
@@ -411,50 +412,31 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
 
           {/* Body */}
           {session === "idle" ? (
-            <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
               <div className="relative">
-                <span className="absolute inset-0 animate-ping rounded-full bg-teal-300/30 [animation-duration:2.4s]" />
-                <div className="relative flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-teal-500 to-emerald-600 text-4xl font-semibold text-white shadow-lg">
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary/20 [animation-duration:2.4s]" />
+                <div className="relative flex size-24 items-center justify-center rounded-full bg-gradient-to-br from-[#86e3c8] to-[#3fae93] font-display text-4xl text-[#0b1412] shadow-lg">
                   A
                 </div>
               </div>
               <div>
-                <p className="text-xl font-semibold">Hívd fel Annát</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  Magyarul beszél, időpontot foglal, és válaszol a gyakori kérdésekre.
-                </p>
+                <p className="font-display text-2xl">Hívd fel Annát</p>
+                <p className="mt-1 text-sm text-muted-foreground">Mondd el, mire van szükséged.</p>
               </div>
-              {vapi && (
-                <div className="inline-flex rounded-full bg-muted p-1 text-xs">
-                  {(["vapi", "browser"] as const).map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setEngine(option)}
-                      className={cn(
-                        "rounded-full px-3 py-1.5 font-medium transition",
-                        engine === option ? "bg-white text-foreground shadow-sm" : "text-muted-foreground",
-                      )}
-                    >
-                      {option === "vapi" ? "Valódi hívás (Vapi)" : "Böngésző-szimuláció"}
-                    </button>
-                  ))}
-                </div>
-              )}
               <button
                 type="button"
                 onClick={startCall}
-                className="group flex size-20 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/40 transition hover:scale-105 hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300"
+                className="group flex size-20 items-center justify-center rounded-full bg-emerald-400 text-[#0b1412] shadow-lg shadow-emerald-400/30 transition hover:scale-105 hover:bg-emerald-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-300/50"
                 aria-label="Hívás indítása"
               >
                 <Phone className="size-8 transition group-hover:rotate-12" />
               </button>
-              <p className="max-w-[260px] text-xs text-muted-foreground">
+              <p className="max-w-[250px] text-xs text-muted-foreground">
                 {engine === "vapi" && vapi
-                  ? "WebRTC hívás a Vapi-n keresztül – ugyanaz az asszisztens, mint a telefonszámon."
+                  ? "A mikrofonodon keresztül beszélsz Annával."
                   : sttOk
-                    ? "Böngészős hanghívás magyar beszédfelismeréssel (Chrome vagy Edge ajánlott)."
-                    : "Ez a böngésző nem ismeri fel a beszédet – hívás közben gépelhetsz, Anna hangosan válaszol."}
+                    ? "Böngészős hanghívás (Chrome vagy Edge ajánlott)."
+                    : "Ez a böngésző nem ismeri fel a beszédet – hívás közben gépelhetsz."}
               </p>
             </div>
           ) : (
@@ -466,8 +448,8 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                       className={cn(
                         "max-w-[85%] rounded-2xl px-3.5 py-2 text-[0.92rem] leading-snug",
                         item.role === "user"
-                          ? "rounded-br-md bg-teal-600 text-white"
-                          : "rounded-bl-md bg-muted text-foreground",
+                          ? "rounded-br-md bg-primary text-primary-foreground"
+                          : "rounded-bl-md bg-white/[0.06] text-foreground",
                       )}
                     >
                       {item.text}
@@ -483,7 +465,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
               )}
               {interim && (
                 <div className="flex justify-end">
-                  <p className="max-w-[85%] rounded-2xl rounded-br-md border border-dashed border-teal-400 px-3.5 py-2 text-[0.92rem] italic text-teal-800">
+                  <p className="max-w-[85%] rounded-2xl rounded-br-md border border-dashed border-primary/50 px-3.5 py-2 text-[0.92rem] italic text-primary">
                     {interim}…
                   </p>
                 </div>
@@ -495,15 +477,15 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
               )}
               {phase === "connecting" && inCall && (
                 <div className="flex flex-col items-center gap-2 pt-16 text-sm text-muted-foreground">
-                  <Loader2 className="size-6 animate-spin text-teal-600" />
-                  Kapcsolás a Dendora Demo Dent recepcióhoz…
+                  <Loader2 className="size-6 animate-spin text-primary" />
+                  Kapcsolódás a Dendora Demo Dent recepciójához…
                 </div>
               )}
             </div>
           )}
 
           {error && (
-            <div role="alert" className="mx-4 mb-2 rounded-xl border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive">
+            <div role="alert" className="mx-4 mb-2 rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
               {error}
             </div>
           )}
@@ -514,17 +496,18 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
           )}
 
           {/* Footer */}
-          <div className="border-t bg-white px-4 pb-5 pt-3">
+          {(inCall || session === "ended" || engine === "browser") && (
+          <div className="border-t border-white/5 px-4 pb-5 pt-3">
             {inCall && (
               <div className="mb-3 flex items-center justify-between">
                 <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   <span
                     className={cn(
                       "size-2 rounded-full",
-                      phase === "listening" ? "animate-pulse bg-red-500" : phase === "speaking" ? "bg-teal-500" : "bg-zinc-300",
+                      phase === "listening" ? "animate-pulse bg-red-400" : phase === "speaking" ? "bg-primary" : "bg-white/20",
                     )}
                   />
-                  {muted ? "Némítva – írd be, amit mondanál" : phaseLabel[phase]}
+                  {muted ? (engine === "browser" ? "Némítva – írd be, amit mondanál" : "Mikrofon némítva") : phaseLabel[phase]}
                 </span>
                 <div className="flex items-center gap-2">
                   <Button
@@ -565,6 +548,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                 </Button>
               </div>
             )}
+            {engine === "browser" && (
             <form
               className="flex items-center gap-2"
               onSubmit={(e) => {
@@ -577,43 +561,53 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={inCall ? "Írd be, amit mondanál…" : "Írj Annának, pl. „Szeretnék időpontot”"}
                 aria-label="Üzenet Annának"
-                className="h-10 rounded-full px-4"
-                disabled={pending || (inCall && engine === "vapi")}
+                className="h-10 rounded-full border-white/10 bg-white/5 px-4"
+                disabled={pending}
               />
               <Button type="submit" size="icon-lg" className="size-10 rounded-full" disabled={!input.trim() || pending} aria-label="Küldés">
                 <SendHorizontal />
               </Button>
             </form>
+            )}
           </div>
+          )}
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[460px] flex-wrap justify-center gap-2">
-        {suggestions.map((text) => (
-          <button
-            key={text}
-            type="button"
-            onClick={() => void submitText(text)}
-            disabled={pending || (inCall && engine === "vapi")}
-            className="rounded-full border bg-white px-3 py-1.5 text-xs text-foreground/80 transition hover:border-teal-400 hover:bg-teal-50 disabled:opacity-50"
-          >
-            „{text}”
-          </button>
-        ))}
-      </div>
+      {engine === "vapi" ? (
+        !inCall && (
+          <p className="mx-auto max-w-[360px] text-center text-xs leading-relaxed text-muted-foreground">
+            Mondd például: {suggestions.map((text) => `„${text}”`).join(" · ")}
+          </p>
+        )
+      ) : (
+        <div className="mx-auto flex max-w-[400px] flex-wrap justify-center gap-2">
+          {suggestions.map((text) => (
+            <button
+              key={text}
+              type="button"
+              onClick={() => void submitText(text)}
+              disabled={pending}
+              className="rounded-full border border-foreground/15 px-3 py-1.5 text-xs text-foreground/70 transition hover:border-primary/40 hover:text-foreground disabled:opacity-50"
+            >
+              „{text}”
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
 function ToolChip({ name, summary }: { name: string; summary: string }) {
-  const meta = TOOL_META[name] ?? { label: name, icon: Wrench };
+  const meta = TOOL_META[name] ?? { label: name === "vapi" ? "Kérés" : name, icon: Wrench };
   const Icon = meta.icon;
   return (
     <div className="flex justify-center">
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-1 font-mono text-[11px] text-teal-800">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] text-primary">
         <Icon className="size-3.5" />
         {meta.label}
-        <span className="text-teal-600">· {summary}</span>
+        <span className="text-primary/70">· {summary}</span>
       </span>
     </div>
   );

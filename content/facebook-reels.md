@@ -26,7 +26,7 @@
 | 0–3 | Közeli: telefon a kézben, tárcsázó, a szám beütve | **„Ez a recepciós nem ember.”** | NARRÁTOR: „Felhívtam egy fogászatot. Ez vette fel.” |
 | 3–12 | Narrátor a kamerába (vagy B-roll: üres recepciós pult, csörgő telefon) | „Foglalt recepció = elveszett beteg” | NARRÁTOR: „Ha a recepciós épp beteget fogad, a telefon kicseng. Aki nem ér el, továbblapoz, és a következő rendelőt hívja.” |
 | 12–15 | Hívás indul, kihangosítva. Képernyőn: „Hívás… Anna · Dendora Demo Dent” | „Élő hívás, vágás nélkül” | (kicsengés) |
-| 15–22 | Anna felveszi | felirat | ANNA: „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?” |
+| 15–22 | Anna felveszi | felirat | ANNA: „Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Mondja, miben segíthetek.” |
 | 22–26 | Hívó beszél | felirat | HÍVÓ: „Jó napot! Szeretnék időpontot foglalni fogkőlevételre.” |
 | 26–30 | | felirat | ANNA: „Szívesen foglalok időpontot fogkőlevételre. Kérem, mondja meg a teljes nevét.” |
 | 30–33 | | felirat | HÍVÓ: „Kovács Péter vagyok.” → ANNA: „Köszönöm. Milyen telefonszámon érhetjük el?” |

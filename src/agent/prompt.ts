@@ -8,7 +8,8 @@ export function buildFirstMessage({ recordingEnabled = false }: PromptOptions = 
   const recording = recordingEnabled
     ? " Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük."
     : "";
-  return `Jó napot kívánok! ${CLINIC.agentName} vagyok, a ${CLINIC.name} mesterséges intelligencia alapú recepciósa.${recording} Miben segíthetek?`;
+  // Ends on a statement: TTS voices raise the pitch on "Miben segíthetek?", which sounds wrong in Hungarian.
+  return `Jó napot kívánok, a ${CLINIC.name} rendelőt hívta. ${CLINIC.agentName} vagyok, a rendelő mesterséges intelligenciás asszisztense.${recording} Mondja, miben segíthetek.`;
 }
 
 export function buildSystemPrompt({ recordingEnabled = false }: PromptOptions = {}) {

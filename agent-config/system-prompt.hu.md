@@ -2,11 +2,11 @@
 
 ## Első üzenet (firstMessage)
 
-Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?
+Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Mondja, miben segíthetek.
 
 ## Első üzenet rögzítés esetén (RECORDING_ENABLED=true)
 
-Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük. Miben segíthetek?
+Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük. Mondja, miben segíthetek.
 
 ## Rendszerprompt (system prompt)
 

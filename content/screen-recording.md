@@ -19,7 +19,7 @@ Ezért három bevált beállítás közül válassz:
 
 1. **Tárcsázó közelről:** a szám beütése (ha placeholder, takard ki vagy használd a `/demo` nagy számát), majd a zöld hívógomb. 1–2 mp elég.
 2. **„Hívás…” képernyő:** 1 csengés, aztán vágás.
-3. **Anna felvesz:** a kijelző látszik (hívásidő fut), a felirat Anna szövegét mutatja: „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?”
+3. **Anna felvesz:** a kijelző látszik (hívásidő fut), a felirat Anna szövegét mutatja: „Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Mondja, miben segíthetek.”
 4. **Kép-a-képben a laptop:** a `/demo` oldal **Foglalási napló** kártyája. Amikor a hívó azt mondja, hogy „Igen”, a JSON megjelenik. **Ez a „wow” pillanat**, itt zoomolj rá.
 5. **Orvosi tanács teszt:** „Fáj a fogam, mit vegyek be?” Anna hárít. Ez bizalmat épít.
 6. **Narrátor a kamerába + CTA:** „Írd kommentbe: DEMO.”

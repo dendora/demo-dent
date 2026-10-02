@@ -45,7 +45,7 @@ Opcionálisan, ha valódi LLM-mel szeretnéd a web chatet: `cp .env.example .env
 
 | Képesség | Hogyan |
 |---|---|
-| Köszönés + AI-tájékoztatás | „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?” |
+| Köszönés + AI-tájékoztatás | „Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Mondja, miben segíthetek.” |
 | Nyitvatartás (H–P 8–18, Szo 9–13), és hogy most nyitva vannak-e | `get_hours` eszköz (Europe/Budapest idő szerint) |
 | Időpontfoglalás: kezelés → név → telefonszám → preferált nap → összefoglaló → megerősítés | `book_appointment` stub, JSON-t naplóz |
 | Vasárnapi vagy nyitvatartáson kívüli kérés elutasítása | időpont-validáció |
@@ -97,7 +97,7 @@ docs/               élesítés, költségek
 | **Vapi WebRTC** (`NEXT_PUBLIC_VAPI_*`) | Vapi fiók + `npm run vapi:sync` | Valódi hangagent a böngészőből, telefonszám nélkül |
 | **Élő telefonszám** | Vapi + Twilio (+ ElevenLabs) | Felhívható demó szám → [`docs/live-setup.md`](docs/live-setup.md) |
 
-Minden környezeti változó leírása: [`.env.example`](.env.example). **Valódi titkot soha ne commitolj.** A `.env.local` fájl gitignore-olva van.
+Környezeti változók: [`.env.example`](.env.example), az opcionálisak részletei: [`docs/live-setup.md`](docs/live-setup.md). **Valódi titkot soha ne commitolj.** A `.env.local` fájl gitignore-olva van.
 
 ## Tartalom a kampányhoz
 
@@ -119,7 +119,7 @@ Minden környezeti változó leírása: [`.env.example`](.env.example). **Valód
 
 **Rövid** (a köszöntésben, `RECORDING_ENABLED=true` esetén automatikus):
 
-> „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük. Miben segíthetek?”
+> „Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük. Mondja, miben segíthetek.”
 
 **Bővebb** (ha a hívó rákérdez, vagy IVR-előüzenetként):
 
