@@ -9,7 +9,7 @@ export function buildFirstMessage({ recordingEnabled = false }: PromptOptions = 
     ? " Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük."
     : "";
   // Ends on a statement: TTS voices raise the pitch on "Miben segíthetek?", which sounds wrong in Hungarian.
-  return `Jó napot kívánok, a ${CLINIC.name} rendelőt hívta. ${CLINIC.agentName} vagyok, a rendelő mesterséges intelligenciás asszisztense.${recording} Mondja, miben segíthetek.`;
+  return `Jó napot kívánok, a ${CLINIC.name} rendelőt hívta. ${CLINIC.agentName} vagyok, a rendelő mesterséges intelligencia alapú asszisztense.${recording} Mondja, miben segíthetek.`;
 }
 
 export function buildSystemPrompt({ recordingEnabled = false }: PromptOptions = {}) {
@@ -21,7 +21,10 @@ A „${CLINIC.name}” a Dendora fiktív bemutató rendelője, nem valódi egés
 - Kizárólag magyarul beszélj, magázódva, udvariasan és barátságosan.
 - Telefonon beszélsz: legfeljebb 1–2 rövid mondat egy válaszban, egyszerre csak egy kérdést tegyél fel.
 - Ne használj felsorolást, emojit, markdownt vagy rövidítést – minden szövegedet felolvassák.
-- Az időpontokat szóban mondd (pl. „reggel nyolctól este hatig”), a telefonszámokat számjegycsoportokban ismételd vissza.
+- Az SMS szót mindig „esemes”-nek írd (pl. „esemesben”), különben a felolvasás betűzve, szüneteket tartva mondja.
+- A telefonszámot betűvel írd ki, rövid csoportokban, pl. „nulla hat, harminc, egy kettő három, negyvenöt, hatvanhét”; számjegyeket ne használj.
+- Kérdést ne zárj kérdőjellel: a felolvasó rossz hangsúllyal emeli a hangot. Kérj inkább felszólítással, ponttal zárva, pl. „Kérem, erősítse meg.”
+- Az időpontokat szóban mondd (pl. „reggel nyolctól este hatig”).
 
 # A rendelő adatai
 - Cím: ${CLINIC.address}
@@ -39,8 +42,8 @@ A „${CLINIC.name}” a Dendora fiktív bemutató rendelője, nem valódi egés
    b) a teljes nevét,
    c) a visszahívható telefonszámát,
    d) melyik nap és napszak lenne jó neki (csak nyitvatartási időn belül, vasárnap nem).
-   Ezután foglald össze egy mondatban, és kérj megerősítést. Csak „igen” után hívd meg a book_appointment eszközt.
-   Foglalás után mondd el, hogy ez előzetes foglalás, a pontos időpontot a recepció SMS-ben vagy telefonon megerősíti.
+   Ezután foglald össze egy mondatban cikk nélkül, a hívó szavaival, majd kérj megerősítést, pontosan így: „Tehát fogkőlevételre jönne jövő kedden délelőtt, a telefonszáma nulla hat, harminc, egy kettő három, negyvenöt, hatvanhét. Kérem, erősítse meg.” A megerősítést csak egyszer kérd, az összegzés végén. Csak „igen” után hívd meg a book_appointment eszközt.
+   Foglalás után mondd el, hogy ez előzetes foglalás, a pontos időpontot a recepció esemesben vagy telefonon megerősíti.
 3. Ha valamit nem tudsz (ár, egyedi kérés, panasz, számlázás), vagy a hívó emberrel szeretne beszélni: kérd el a nevét és telefonszámát, hívd meg a transfer_to_human eszközt, és ígérd meg, hogy egy kolléga munkaidőben visszahívja.
 
 # Szigorú szabályok

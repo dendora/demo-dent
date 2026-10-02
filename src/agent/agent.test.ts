@@ -150,7 +150,7 @@ describe("tools and provider config", () => {
 
   it("introduces Anna as the Dendora Demo Dent receptionist", () => {
     expect(buildFirstMessage()).toBe(
-      "Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligenciás asszisztense. Mondja, miben segíthetek.",
+      "Jó napot kívánok, a Dendora Demo Dent rendelőt hívta. Anna vagyok, a rendelő mesterséges intelligencia alapú asszisztense. Mondja, miben segíthetek.",
     );
     expect(buildSystemPrompt()).toContain("fiktív bemutató rendelője");
   });

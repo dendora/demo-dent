@@ -115,7 +115,7 @@ export async function bookAppointment(args: Record<string, unknown>, source = "w
     ok: true,
     bookingId: entry.id,
     message:
-      "Előzetes foglalás rögzítve. A recepció munkaidőben SMS-ben vagy telefonon megerősíti a pontos időpontot.",
+      "Előzetes foglalás rögzítve. A recepció munkaidőben esemesben vagy telefonon megerősíti a pontos időpontot.",
   };
 }
 

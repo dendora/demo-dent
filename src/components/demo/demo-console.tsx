@@ -103,7 +103,11 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
   const elapsedRef = useRef(0);
   const mutedRef = useRef(false);
   const sttBrokenRef = useRef(false);
-  const vapiRef = useRef<{ stop(): void; setMuted(m: boolean): void } | null>(null);
+  const vapiRef = useRef<{
+    stop(): void;
+    setMuted(m: boolean): void;
+    send(m: { type: "add-message"; message: { role: "user"; content: string }; triggerResponseEnabled?: boolean }): void;
+  } | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -312,15 +316,25 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
       client.on("speech-start", () => setPhase("speaking"));
       client.on("speech-end", () => setPhase("listening"));
       client.on("message", (message: Record<string, unknown>) => {
-        if (message.type === "transcript") {
-          const role = message.role === "assistant" ? "assistant" : "user";
+        // User bubbles come from live transcripts; Anna's from the text sent to TTS, since STT of her own voice garbles names.
+        if (message.type === "transcript" && message.role !== "assistant") {
           const text = String(message.transcript ?? "");
           if (message.transcriptType === "final") {
-            if (role === "user") setInterim("");
-            addItem({ kind: "message", role, text });
-          } else if (role === "user") {
+            setInterim("");
+            addItem({ kind: "message", role: "user", text });
+          } else {
             setInterim(text);
           }
+        }
+        if (message.type === "voice-input" && typeof message.input === "string" && message.input.trim()) {
+          const chunk = message.input.trim();
+          setItems((prev) => {
+            const last = prev.at(-1);
+            if (last?.kind === "message" && last.role === "assistant") {
+              return [...prev.slice(0, -1), { ...last, text: `${last.text} ${chunk}` }];
+            }
+            return [...prev, { id: ++idRef.current, kind: "message", role: "assistant", text: chunk }];
+          });
         }
         if (message.type === "tool-calls" || message.type === "function-call") {
           addItem({ kind: "tool", name: "vapi", summary: "feldolgozás folyamatban" });
@@ -331,7 +345,16 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
         if (callIdRef.current === id) finishCall();
       });
       client.on("error", (err: unknown) => {
-        const msg = (err as { error?: { message?: string }; message?: string })?.error?.message ?? (err as Error)?.message;
+        let raw = String(err);
+        try {
+          raw += JSON.stringify(err) ?? "";
+        } catch {
+          // circular error objects: String(err) is enough
+        }
+        // Daily reports the assistant hanging up as an "ejected" error.
+        if (callIdRef.current !== id || /ejected|meeting has ended/i.test(raw)) return;
+        const e = err as { errorMsg?: unknown; message?: unknown; error?: { msg?: unknown; message?: unknown } };
+        const msg = [e?.error?.msg, e?.error?.message, e?.errorMsg, e?.message].find((m) => typeof m === "string");
         setError(`Hívási hiba: ${msg ?? "ismeretlen hiba"}. Bontsd a hívást, majd próbáld újra.`);
       });
       await client.start(vapi.assistantId);
@@ -351,7 +374,12 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
     setInput("");
     if (session === "call") {
       if (engine === "vapi") {
-        setError("Vapi hívás közben beszélj a mikrofonba – a szöveges bevitel csak böngészős módban működik.");
+        vapiRef.current?.send({
+          type: "add-message",
+          message: { role: "user", content: text },
+          triggerResponseEnabled: true,
+        });
+        addItem({ kind: "message", role: "user", text });
         return;
       }
       if (typedResolverRef.current) typedResolverRef.current(text);
@@ -440,7 +468,18 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
               </p>
             </div>
           ) : (
-            <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+            <div className="relative min-h-0 flex-1">
+              {inCall && (
+                <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div className="relative">
+                    {phase === "speaking" && <span className="absolute inset-0 animate-ping rounded-full bg-primary/15" />}
+                    <div className="relative flex size-44 items-center justify-center rounded-full bg-gradient-to-br from-[#86e3c8] to-[#3fae93] font-display text-8xl text-[#0b1412] opacity-30">
+                      A
+                    </div>
+                  </div>
+                </div>
+              )}
+            <div ref={scrollRef} className="relative h-full space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
               {items.map((item) =>
                 item.kind === "message" ? (
                   <div key={item.id} className={cn("flex", item.role === "user" ? "justify-end" : "justify-start")}>
@@ -481,6 +520,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                   Kapcsolódás a Dendora Demo Dent recepciójához…
                 </div>
               )}
+            </div>
             </div>
           )}
 
@@ -548,7 +588,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                 </Button>
               </div>
             )}
-            {engine === "browser" && (
+            {(engine === "browser" || inCall) && (
             <form
               className="flex items-center gap-2"
               onSubmit={(e) => {

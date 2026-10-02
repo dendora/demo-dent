@@ -587,7 +587,7 @@ async function respond(ctx: Ctx): Promise<string> {
         state.flow = "none";
         state.awaiting = "anything_else";
         state.booking = { name: b.name, phone: b.phone };
-        return "Rögzítettem az előzetes foglalását. Kollégám munkaidőben SMS-ben vagy telefonon megerősíti a pontos időpontot. Segíthetek még valamiben?";
+        return "Rögzítettem az előzetes foglalását. Kollégám munkaidőben esemesben vagy telefonon megerősíti a pontos időpontot. Segíthetek még valamiben?";
       }
       if (isNo(n) || has(n, "javit", "rossz", "elir", "modosit")) {
         const target = fixTarget(n, ctx.raw, ctx.now);
