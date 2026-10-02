@@ -80,7 +80,11 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const noopSubscribe = () => () => {};
 
 // Anna is told to say "esemes" so the voice reads it naturally; on screen it is written "SMS".
-const written = (text: string) => text.replace(/\besemes(\p{L}*)/giu, (_, suffix: string) => (suffix ? `SMS-${suffix}` : "SMS"));
+// She also ends her question with a period (a "?" makes the voice pitch wrong), so it is restored for display.
+const written = (text: string) =>
+  text
+    .replace(/\besemes(\p{L}*)/giu, (_, suffix: string) => (suffix ? `SMS-${suffix}` : "SMS"))
+    .replace(/(Segíthetek még valamiben)\./g, "$1?");
 
 export function DemoConsole({ firstMessage, vapi, suggestions, className }: DemoConsoleProps) {
   const [items, setItems] = useState<Item[]>([]);
