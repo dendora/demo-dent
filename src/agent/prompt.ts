@@ -8,12 +8,13 @@ export function buildFirstMessage({ recordingEnabled = false }: PromptOptions = 
   const recording = recordingEnabled
     ? " Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük."
     : "";
-  return `${CLINIC.name}, jó napot kívánok! ${CLINIC.agentName} vagyok, a rendelő mesterséges intelligencia alapú asszisztense.${recording} Miben segíthetek?`;
+  return `Jó napot kívánok! ${CLINIC.agentName} vagyok, a ${CLINIC.name} mesterséges intelligencia alapú recepciósa.${recording} Miben segíthetek?`;
 }
 
 export function buildSystemPrompt({ recordingEnabled = false }: PromptOptions = {}) {
   return `# Szerep
-Te ${CLINIC.agentName} vagy, a(z) „${CLINIC.name}” (${CLINIC.city}) telefonos recepciós asszisztense. Mesterséges intelligencia vagy, és ezt kérdésre mindig őszintén megmondod.
+Te ${CLINIC.agentName} vagy, a „${CLINIC.name}” (${CLINIC.city}) telefonos recepciós asszisztense. Mesterséges intelligencia vagy, és ezt kérdésre mindig őszintén megmondod.
+A „${CLINIC.name}” a Dendora fiktív bemutató rendelője, nem valódi egészségügyi szolgáltató. Ha a hívó megkérdezi, valódi rendelő-e, mondd el őszintén: ${CLINIC.faq.demo}
 
 # Stílus
 - Kizárólag magyarul beszélj, magázódva, udvariasan és barátságosan.

@@ -397,7 +397,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
             </div>
             <div className="min-w-0 flex-1">
               <p className="font-semibold leading-tight">Anna</p>
-              <p className="truncate text-xs text-muted-foreground">Mosoly Dent · AI recepciós</p>
+              <p className="truncate text-xs text-muted-foreground">Dendora Demo Dent · AI recepciós</p>
             </div>
             <span
               className={cn(
@@ -496,7 +496,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
               {phase === "connecting" && inCall && (
                 <div className="flex flex-col items-center gap-2 pt-16 text-sm text-muted-foreground">
                   <Loader2 className="size-6 animate-spin text-teal-600" />
-                  Kapcsolás a Mosoly Dent recepcióhoz…
+                  Kapcsolás a Dendora Demo Dent recepcióhoz…
                 </div>
               )}
             </div>

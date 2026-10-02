@@ -71,7 +71,7 @@ Mit érdemes kérdezni tőle?
 – „Lehet parkolni a rendelőnél?”
 – „Fáj a fogam, mit vegyek be?” (figyeld, hogyan hárítja az orvosi tanácsot)
 
-Fontos: a rendelő kitalált, ne adj meg valódi egészségügyi adatot.
+Fontos: a Dendora Demo Dent fiktív bemutató rendelő (nem valódi rendelő), ne adj meg valódi egészségügyi adatot.
 ```
 
 **Gomb:** `Felhívtam!` → DM 3

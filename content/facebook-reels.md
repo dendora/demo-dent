@@ -2,6 +2,7 @@
 
 - **Formátum:** 9:16 függőleges, 1080×1920, 60–90 mp (cél: ~75 mp)
 - **Szereplők:** narrátor (Dendora), hívó (bárki a csapatból), Anna (AI)
+- **Fiktív rendelő jelzése:** a „Fiktív demó · nem valódi rendelő” felirat legalább egyszer látszódjon a videóban (a /demo oldalon jelvényként szerepel), és a leírásban is legyen ott, hogy a rendelő kitalált.
 - **Felirat:** kötelező, a nézők nagy része hang nélkül nézi. Égesd bele a feliratot, vagy használd a Meta automatikus feliratozását, és javítsd át.
 - **Demó beállítás:** az alábbi párbeszéd **szó szerint** megismételhető offline módban is (`AGENT_MODE=mock`), így a felvétel kiszámítható. LLM vagy Vapi módban Anna megfogalmazása kicsit eltérhet.
 - Felvételi tippek: [`screen-recording.md`](./screen-recording.md)
@@ -24,8 +25,8 @@
 |---|---|---|---|
 | 0–3 | Közeli: telefon a kézben, tárcsázó, a szám beütve | **„Ez a recepciós nem ember.”** | NARRÁTOR: „Felhívtam egy fogászatot. Ez vette fel.” |
 | 3–12 | Narrátor a kamerába (vagy B-roll: üres recepciós pult, csörgő telefon) | „Foglalt recepció = elveszett beteg” | NARRÁTOR: „Ha a recepciós épp beteget fogad, a telefon kicseng. Aki nem ér el, továbblapoz, és a következő rendelőt hívja.” |
-| 12–15 | Hívás indul, kihangosítva. Képernyőn: „Hívás… Anna · Mosoly Dent” | „Élő hívás, vágás nélkül” | (kicsengés) |
-| 15–22 | Anna felveszi | felirat | ANNA: „Mosoly Dent Fogászat, jó napot kívánok! Anna vagyok, a rendelő mesterséges intelligencia alapú asszisztense. Miben segíthetek?” |
+| 12–15 | Hívás indul, kihangosítva. Képernyőn: „Hívás… Anna · Dendora Demo Dent” | „Élő hívás, vágás nélkül” | (kicsengés) |
+| 15–22 | Anna felveszi | felirat | ANNA: „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?” |
 | 22–26 | Hívó beszél | felirat | HÍVÓ: „Jó napot! Szeretnék időpontot foglalni fogkőlevételre.” |
 | 26–30 | | felirat | ANNA: „Szívesen foglalok időpontot fogkőlevételre. Kérem, mondja meg a teljes nevét.” |
 | 30–33 | | felirat | HÍVÓ: „Kovács Péter vagyok.” → ANNA: „Köszönöm. Milyen telefonszámon érhetjük el?” |
@@ -69,7 +70,7 @@ Ki akarod próbálni? Írd kommentbe: DEMO, és elküldjük a számot.
 ```
 Hány hívás marad fogadatlanul a rendelőben, amíg a recepció épp beteget fogad?
 
-Építettünk egy demót: Anna egy magyarul beszélő AI telefonos recepciós egy (kitalált) budapesti fogászatnak.
+Építettünk egy demót: Anna egy magyarul beszélő AI telefonos recepciós a Dendora Demo Dent nevű, kitalált bemutató fogászatnak.
 
 Amit tud:
 – felveszi a telefont, és magyarul, udvariasan beszél
@@ -90,7 +91,7 @@ készítette: Dendora · dendora.hu
 ### Első komment (rögzítsd ki a poszt alá)
 
 ```
-Így működik: írd ide, hogy DEMO, és pár másodpercen belül üzenetben küldjük a demó számot és a linket. (A rendelő kitalált, ne adj meg valódi egészségügyi adatot.)
+Így működik: írd ide, hogy DEMO, és pár másodpercen belül üzenetben küldjük a demó számot és a linket. (A Dendora Demo Dent fiktív bemutató rendelő, ne adj meg valódi egészségügyi adatot.)
 ```
 
 ### Hashtag-készlet
@@ -105,6 +106,7 @@ Használj 5–10 hashtaget, ne az összeset egyszerre:
 
 - [ ] A demó szám működik (próbahívás ugyanazon a napon), vagy a DM-ben csak a böngészős link szerepel
 - [ ] A ManyChat „DEMO” kulcsszó-automatizmus élesítve, tesztkommenttel kipróbálva → [`manychat-cta.md`](./manychat-cta.md)
+- [ ] A „Fiktív demó · nem valódi rendelő” jelzés látszik a videóban
 - [ ] A videóban nem látszik valódi telefonszám vagy személyes adat (a 06 30 123 4567 fiktív)
 - [ ] A felirat helyesírása átnézve (ő, ű!)
 - [ ] Ha a hívást rögzítitek, Anna köszöntése tartalmazza a rögzítési tájékoztatást (`RECORDING_ENABLED=true`)

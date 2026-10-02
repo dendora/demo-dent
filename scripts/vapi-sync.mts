@@ -64,7 +64,7 @@ if (args.has("--import-twilio")) {
     twilioAccountSid: TWILIO_ACCOUNT_SID,
     twilioAuthToken: TWILIO_AUTH_TOKEN,
     assistantId: saved.id,
-    name: "Mosoly Dent demo",
+    name: "Dendora Demo Dent – Anna",
   });
   console.log(`✓ Twilio szám importálva és Annához rendelve: ${phone.number ?? TWILIO_PHONE_NUMBER} (${phone.id})`);
 }

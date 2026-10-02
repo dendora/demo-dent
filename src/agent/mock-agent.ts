@@ -331,6 +331,7 @@ type Intent =
   | "tb"
   | "payment"
   | "address"
+  | "demo"
   | "services"
   | "booking"
   | "thanks"
@@ -350,6 +351,7 @@ function detectIntents(n: string): Intent[] {
   if (hasWord(n, "tb", "taj", "oep", "neak") || has(n, "tarsadalombiztos", "tajkartya", "allami", "ingyen", "biztosit")) intents.push("tb");
   if (has(n, "fizet", "bankkartya", "kartyaval", "keszpenz", "szep kartya", "egeszsegpenztar", "utal")) intents.push("payment");
   if (has(n, "cim", "hol van", "hol talal", "hol vannak", "megkozelit", "merre", "hova kell", "metro", "villamos", "busz")) intents.push("address");
+  if (has(n, "valodi rendelo", "igazi rendelo", "letezik", "fiktiv", "kitalalt", "demo rendelo", "bemutato")) intents.push("demo");
   if (has(n, "szolgaltatas", "milyen kezeles", "mit csinal", "mivel foglalkoz", "milyen kezelest", "mit vallal", "kezelesek")) intents.push("services");
   if (has(n, "idopont", "foglal", "bejelentkez", "jelentkez", "vizsgalat", "kontroll") || extractService(n)) intents.push("booking");
   if (has(n, "koszonom", "koszi", "kosz ", "koszonjuk", "koszonet")) intents.push("thanks");
@@ -495,7 +497,8 @@ async function answerFaq(ctx: Ctx, intents: Intent[]): Promise<string | undefine
   if (intents.includes("parking")) parts.push(CLINIC.faq.parking);
   if (intents.includes("tb")) parts.push(CLINIC.faq.tb);
   if (intents.includes("payment")) parts.push(CLINIC.faq.payment);
-  if (intents.includes("address")) parts.push(`${CLINIC.faq.address}`);
+  if (intents.includes("address")) parts.push(CLINIC.faq.address);
+  if (intents.includes("demo")) parts.push(CLINIC.faq.demo);
   if (intents.includes("services")) {
     parts.push(`Fogkőlevétellel, tömésekkel, fogfehérítéssel és fogszabályozás konzultációval foglalkozunk.`);
   }

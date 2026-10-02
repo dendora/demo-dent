@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Hívd most Annát – Mosoly Dent AI recepciós demó",
+  title: "Hívd most Annát – Dendora Demo Dent AI recepciós demó",
 };
 
 const SUGGESTIONS = [
@@ -59,7 +59,7 @@ export default async function DemoPage(props: PageProps<"/demo">) {
           </span>
           <span className="leading-tight">
             <span className="block font-semibold">{CLINIC.name}</span>
-            <span className="block text-xs text-muted-foreground">AI telefonos recepciós · demó</span>
+            <span className="block text-xs text-muted-foreground">AI recepciós · {CLINIC.fictionNotice}</span>
           </span>
         </Link>
         <div className="flex flex-wrap items-center justify-end gap-2">
@@ -87,6 +87,7 @@ export default async function DemoPage(props: PageProps<"/demo">) {
           <div className="text-center">
             <p className="text-sm font-medium text-teal-700">Hívd most Annát</p>
             <PhoneNumber number={phoneNumber} href={telHref} className="text-4xl" />
+            <FictionBadge className="mt-3" />
           </div>
           {phone}
           <BookingLog />
@@ -95,9 +96,12 @@ export default async function DemoPage(props: PageProps<"/demo">) {
         <main className="mx-auto grid w-full max-w-6xl flex-1 gap-10 px-5 pb-12 pt-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <section className="flex flex-col gap-8">
             <div className="space-y-5">
-              <Badge className="bg-teal-100 text-teal-800">
-                <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /> Élő demó · magyar nyelvű AI recepciós
-              </Badge>
+              <div className="flex flex-wrap gap-2">
+                <Badge className="bg-teal-100 text-teal-800">
+                  <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" /> Élő demó · magyar nyelvű AI recepciós
+                </Badge>
+                <FictionBadge />
+              </div>
               <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl">
                 Hívd fel Annát, aki <span className="text-teal-600">soha nem hagyja kicsengeni</span> a telefont.
               </h1>
@@ -178,6 +182,14 @@ export default async function DemoPage(props: PageProps<"/demo">) {
         </div>
       </footer>
     </div>
+  );
+}
+
+function FictionBadge({ className }: { className?: string }) {
+  return (
+    <Badge className={cn("border border-amber-300 bg-amber-50 text-amber-900", className)}>
+      <ShieldCheck /> {CLINIC.fictionNotice}
+    </Badge>
   );
 }
 

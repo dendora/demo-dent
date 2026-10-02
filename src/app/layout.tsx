@@ -13,9 +13,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Anna – magyar AI telefonos recepciós | Mosoly Dent demó",
+  title: "Anna – magyar AI telefonos recepciós | Dendora Demo Dent (fiktív demó)",
   description:
-    "Hívd fel Annát, a Mosoly Dent Fogászat magyarul beszélő AI recepciósát: időpontfoglalás, nyitvatartás, GYIK. Demó – készítette: Dendora.",
+    "Hívd fel Annát, a Dendora Demo Dent magyarul beszélő AI recepciósát: időpontfoglalás, nyitvatartás, GYIK. Fiktív demó, nem valódi rendelő – készítette: Dendora.",
 };
 
 export const viewport: Viewport = {

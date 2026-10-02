@@ -85,7 +85,7 @@ export function buildVapiAssistant(options: VapiBuildOptions = {}) {
   }
 
   return {
-    name: `${CLINIC.agentName} – ${CLINIC.shortName}`.slice(0, 40),
+    name: `${CLINIC.agentName} – ${CLINIC.name}`.slice(0, 40),
     firstMessage: buildFirstMessage({ recordingEnabled: options.recordingEnabled }),
     firstMessageMode: "assistant-speaks-first",
     model: {

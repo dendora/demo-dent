@@ -8,7 +8,7 @@ import {
   mockTurn,
   type MockState,
 } from "./mock-agent";
-import { buildSystemPrompt } from "./prompt";
+import { buildFirstMessage, buildSystemPrompt } from "./prompt";
 import { getHours } from "./tools";
 import { buildVapiAssistant } from "./vapi";
 
@@ -146,6 +146,17 @@ describe("tools and provider config", () => {
   it("reports open/closed in Budapest time", async () => {
     expect((await getHours({}, NOW)).isOpenNow).toBe(true);
     expect((await getHours({}, new Date("2026-10-04T10:00:00Z"))).isOpenNow).toBe(false);
+  });
+
+  it("introduces Anna as the Dendora Demo Dent receptionist", () => {
+    expect(buildFirstMessage()).toBe(
+      "Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?",
+    );
+    expect(buildSystemPrompt()).toContain("fiktív bemutató rendelője");
+  });
+
+  it("admits the clinic is a fictional demo when asked", async () => {
+    expect((await converse(["Ez egy valódi rendelő?"])).last).toContain("fiktív bemutató rendelője");
   });
 
   it("system prompt carries the hard rules", () => {

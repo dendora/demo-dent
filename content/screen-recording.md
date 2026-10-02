@@ -19,7 +19,7 @@ Ezért három bevált beállítás közül válassz:
 
 1. **Tárcsázó közelről:** a szám beütése (ha placeholder, takard ki vagy használd a `/demo` nagy számát), majd a zöld hívógomb. 1–2 mp elég.
 2. **„Hívás…” képernyő:** 1 csengés, aztán vágás.
-3. **Anna felvesz:** a kijelző látszik (hívásidő fut), a felirat Anna szövegét mutatja.
+3. **Anna felvesz:** a kijelző látszik (hívásidő fut), a felirat Anna szövegét mutatja: „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?”
 4. **Kép-a-képben a laptop:** a `/demo` oldal **Foglalási napló** kártyája. Amikor a hívó azt mondja, hogy „Igen”, a JSON megjelenik. **Ez a „wow” pillanat**, itt zoomolj rá.
 5. **Orvosi tanács teszt:** „Fáj a fogam, mit vegyek be?” Anna hárít. Ez bizalmat épít.
 6. **Narrátor a kamerába + CTA:** „Írd kommentbe: DEMO.”
@@ -30,6 +30,7 @@ Ezért három bevált beállítás közül válassz:
 - [ ] Telefon fényereje max, az automatikus zárolás kikapcsolva
 - [ ] Laptop: böngésző teljes képernyőn, 125–150% nagyítás, hogy a JSON olvasható legyen
 - [ ] `/demo?view=reels`: keskeny, függőleges elrendezés, jól vágható 9:16-ra
+- [ ] A „Fiktív demó · nem valódi rendelő” jelvény maradjon a képen (Reels nézetben a szám alatt van), ne vágd ki
 - [ ] Előtte töröld a régi foglalásokat, hogy üres naplóból induljon: `rm data/bookings.jsonl`
 - [ ] Offline módban (`AGENT_MODE=mock`) a párbeszéd mindig ugyanaz, így több felvétel is egymásra vágható
 - [ ] Csendes szoba, kemény felületek nélkül (a visszhang rontja a beszédfelismerést)

@@ -1,6 +1,6 @@
 # Anna – magyar nyelvű AI telefonos recepciós (demó)
 
-Működő MVP a Dendora Facebook Reels / poszt kampányához. **Anna** a kitalált **„Mosoly Dent Fogászat”** (Budapest) AI recepciósa. Magyarul beszél, időpontot egyeztet, elmondja a nyitvatartást, válaszol a gyakori kérdésekre, ha valamit nem tud, visszahívást ígér, és **nem ad orvosi tanácsot**.
+Működő MVP a Dendora Facebook Reels / poszt kampányához. **Anna** a **„Dendora Demo Dent”** AI recepciósa. Ez egy fiktív bemutató fogászat (Fiktív demó · nem valódi rendelő), a címe is kitalált: 9999 Budapest, Demó utca 1. Magyarul beszél, időpontot egyeztet, elmondja a nyitvatartást, válaszol a gyakori kérdésekre, ha valamit nem tud, visszahívást ígér, és **nem ad orvosi tanácsot**.
 
 - **Kulcs nélkül is fut:** offline mock motor, web chat, böngészős hívás-szimuláció, CLI szimulátor
 - **Élesíthető:** Vapi + Twilio + magyar hang (Azure Noémi / ElevenLabs), kevesebb mint 1 óra alatt, ha a kulcsok megvannak → [`docs/live-setup.md`](docs/live-setup.md)
@@ -39,7 +39,7 @@ Opcionálisan, ha valódi LLM-mel szeretnéd a web chatet: `cp .env.example .env
 
 | Képesség | Hogyan |
 |---|---|
-| Köszönés + AI-tájékoztatás | „Mosoly Dent Fogászat, jó napot kívánok! Anna vagyok, a rendelő mesterséges intelligencia alapú asszisztense…” |
+| Köszönés + AI-tájékoztatás | „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Miben segíthetek?” |
 | Nyitvatartás (H–P 8–18, Szo 9–13), és hogy most nyitva vannak-e | `get_hours` eszköz (Europe/Budapest idő szerint) |
 | Időpontfoglalás: kezelés → név → telefonszám → preferált nap → összefoglaló → megerősítés | `book_appointment` stub, JSON-t naplóz |
 | Vasárnapi vagy nyitvatartáson kívüli kérés elutasítása | időpont-validáció |
@@ -102,7 +102,7 @@ Minden környezeti változó leírása: [`.env.example`](.env.example). **Valód
 
 ## GDPR és átláthatóság
 
-**Ez demó.** A rendelő fiktív. Ne adj meg valódi egészségügyi vagy személyes adatot. A foglalások csak a helyi `data/bookings.jsonl` fájlba kerülnek (törlés: `rm data/bookings.jsonl`). Ez nem jogi tanácsadás: éles bevezetés előtt egyeztess adatvédelmi szakemberrel.
+**Ez demó.** A Dendora Demo Dent fiktív rendelő, a /demo oldalon ezt a „Fiktív demó · nem valódi rendelő” jelvény is jelzi. Ne adj meg valódi egészségügyi vagy személyes adatot. A foglalások csak a helyi `data/bookings.jsonl` fájlba kerülnek (törlés: `rm data/bookings.jsonl`). Ez nem jogi tanácsadás: éles bevezetés előtt egyeztess adatvédelmi szakemberrel.
 
 - **AI-tájékoztatás:** Anna már a köszöntésben elmondja, hogy mesterséges intelligencia, és kérdésre ezt meg is erősíti (EU AI Act, 50. cikk, átláthatósági kötelezettség).
 - **Adattakarékosság:** csak a név, a telefonszám, a preferált nap és a kezelés típusa kerül rögzítésre. Anna nem kér TAJ-számot, kórelőzményt vagy panaszleírást. Az egészségügyi adat különleges adatkategória (GDPR 9. cikk).
@@ -113,7 +113,7 @@ Minden környezeti változó leírása: [`.env.example`](.env.example). **Valód
 
 **Rövid** (a köszöntésben, `RECORDING_ENABLED=true` esetén automatikus):
 
-> „Mosoly Dent Fogászat, jó napot kívánok! Anna vagyok, a rendelő mesterséges intelligencia alapú asszisztense. Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük. Miben segíthetek?”
+> „Jó napot kívánok! Anna vagyok, a Dendora Demo Dent mesterséges intelligencia alapú recepciósa. Tájékoztatom, hogy a hívást minőségbiztosítási célból rögzítjük. Miben segíthetek?”
 
 **Bővebb** (ha a hívó rákérdez, vagy IVR-előüzenetként):
 
@@ -132,7 +132,7 @@ Minden környezeti változó leírása: [`.env.example`](.env.example). **Valód
 
 ## English (short)
 
-**Anna** is a Hungarian-speaking AI phone receptionist for a fictional Budapest dental clinic, "Mosoly Dent Fogászat". It's a demo for a Dendora Facebook Reels campaign.
+**Anna** is a Hungarian-speaking AI phone receptionist for "Dendora Demo Dent", a fictional demo dental clinic with a made-up address (the UI shows "Fiktív demó · nem valódi rendelő"). It's a demo for a Dendora Facebook Reels campaign.
 
 - **Run without any keys:** `npm i && npm run dev` → http://localhost:4760/demo. The page has a web chat, a browser "softphone" (Web Speech API, hu-HU, Chrome or Edge), and a live booking log. `npm run simulate` runs scripted calls in the terminal.
 - **Agent:** the Hungarian system prompt is in `src/agent/prompt.ts`. The tools (`get_hours`, `book_appointment` stub that logs JSON, `transfer_to_human` stub) are in `src/agent/tools.ts`. An offline rule-based engine (`mock-agent.ts`) mirrors the prompt; set `OPENAI_API_KEY` to switch to an LLM with the same prompt and tools.

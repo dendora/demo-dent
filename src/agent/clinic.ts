@@ -34,10 +34,10 @@ export const DAY_ORDER: DayKey[] = [
 ];
 
 export const CLINIC = {
-  name: "Mosoly Dent Fogászat",
-  shortName: "Mosoly Dent",
+  name: "Dendora Demo Dent",
   city: "Budapest",
-  address: "1117 Budapest, Dummy u. 1.",
+  address: "9999 Budapest, Demó utca 1.",
+  fictionNotice: "Fiktív demó · nem valódi rendelő",
   agentName: "Anna",
   timeZone: "Europe/Budapest",
   hours: {
@@ -61,7 +61,8 @@ export const CLINIC = {
       "A rendelő előtt fizetős utcai parkolás van, az udvarban pedig két vendégparkolót tudunk biztosítani előzetes jelzés alapján.",
     tb: "Magánrendelő vagyunk, TB-finanszírozott ellátást nem nyújtunk, minden kezelés térítéses.",
     payment: "Készpénzzel és bankkártyával is lehet fizetni a rendelőben.",
-    address: "A rendelő címe: 1117 Budapest, Dummy utca 1.",
+    address: "A rendelő címe: 9999 Budapest, Demó utca 1. Ez egy fiktív, bemutató célú cím.",
+    demo: "A Dendora Demo Dent a Dendora fiktív bemutató rendelője, valódi kezelést itt nem lehet igénybe venni. A foglalás csak a bemutatót szolgálja.",
   },
 } as const;
 

@@ -50,7 +50,7 @@ VAPI_WEBHOOK_SECRET=<openssl rand -hex 16 kimenete>
 ```bash
 # .env.local: VAPI_API_KEY=<Vapi Dashboard → API Keys → Private key>
 npm run vapi:sync -- --dry-run   # megnézed a JSON-t (hálózat nélkül)
-npm run vapi:sync                # létrehozza „Anna – Mosoly Dent” asszisztenst
+npm run vapi:sync                # létrehozza „Anna – Dendora Demo Dent” asszisztenst
 ```
 
 A script kiírja az asszisztens ID-ját. Másold be:
