@@ -1,4 +1,8 @@
-# Anna – magyar nyelvű AI telefonos recepciós (demó)
+# dendora-demo-dent
+
+**Anna – magyar nyelvű AI telefonos recepciós (demó)**
+
+> Tervezett GitHub-repó: [github.com/dendora/dendora-demo-dent](https://github.com/dendora/dendora-demo-dent) (még létre kell hozni vagy át kell nevezni).
 
 Működő MVP a Dendora Facebook Reels / poszt kampányához. **Anna** a **„Dendora Demo Dent”** AI recepciósa. Ez egy fiktív bemutató fogászat (Fiktív demó · nem valódi rendelő), a címe is kitalált: 9999 Budapest, Demó utca 1. Magyarul beszél, időpontot egyeztet, elmondja a nyitvatartást, válaszol a gyakori kérdésekre, ha valamit nem tud, visszahívást ígér, és **nem ad orvosi tanácsot**.
 
@@ -15,6 +19,8 @@ Működő MVP a Dendora Facebook Reels / poszt kampányához. **Anna** a **„De
 Követelmény: **Node.js 20.9+** (ajánlott: 22).
 
 ```bash
+git clone https://github.com/dendora/dendora-demo-dent.git
+cd dendora-demo-dent
 npm i
 npm run dev
 ```
@@ -134,6 +140,7 @@ Minden környezeti változó leírása: [`.env.example`](.env.example). **Valód
 
 **Anna** is a Hungarian-speaking AI phone receptionist for "Dendora Demo Dent", a fictional demo dental clinic with a made-up address (the UI shows "Fiktív demó · nem valódi rendelő"). It's a demo for a Dendora Facebook Reels campaign.
 
+- **Repo:** planned at [github.com/dendora/dendora-demo-dent](https://github.com/dendora/dendora-demo-dent). Clone with `git clone https://github.com/dendora/dendora-demo-dent.git && cd dendora-demo-dent`.
 - **Run without any keys:** `npm i && npm run dev` → http://localhost:4760/demo. The page has a web chat, a browser "softphone" (Web Speech API, hu-HU, Chrome or Edge), and a live booking log. `npm run simulate` runs scripted calls in the terminal.
 - **Agent:** the Hungarian system prompt is in `src/agent/prompt.ts`. The tools (`get_hours`, `book_appointment` stub that logs JSON, `transfer_to_human` stub) are in `src/agent/tools.ts`. An offline rule-based engine (`mock-agent.ts`) mirrors the prompt; set `OPENAI_API_KEY` to switch to an LLM with the same prompt and tools.
 - **Go live (under 1 hour once you have keys):** run a tunnel, then `npm run vapi:sync` (creates the Vapi assistant: Deepgram `hu` STT, Azure `hu-HU-NoemiNeural` or ElevenLabs TTS, gpt-4o-mini, webhook tools), then `npm run vapi:sync -- --import-twilio` to attach a Twilio number. Hungarian Twilio numbers need a regulatory bundle, which can take days, so start that early. Retell is supported as an alternative (`/api/retell/functions`, `agent-config/retell-llm.json`). See `docs/live-setup.md`.
