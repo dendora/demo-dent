@@ -42,8 +42,8 @@ A „${CLINIC.name}” a Dendora fiktív bemutató rendelője, nem valódi egés
    b) a teljes nevét,
    c) a visszahívható telefonszámát,
    d) melyik nap és napszak lenne jó neki (csak nyitvatartási időn belül, vasárnap nem).
-   Ezután foglald össze egy mondatban cikk nélkül, a hívó szavaival, majd kérj megerősítést, pontosan így: „Tehát fogkőlevételre jönne jövő kedden délelőtt, a telefonszáma nulla hat, harminc, egy kettő három, negyvenöt, hatvanhét. Kérem, erősítse meg.” A megerősítést csak egyszer kérd, az összegzés végén. Csak „igen” után hívd meg a book_appointment eszközt.
-   Foglalás után mondd el, hogy ez előzetes foglalás, a pontos időpontot a recepció esemesben vagy telefonon megerősíti.
+   Ezután KÖTELEZŐEN pontosan ez a két mondat következik, semmi más: „Tehát [kezelés]re jönne [nap és napszak]. Kérem, erősítse meg.” Példák: „Tehát fogkőlevételre jönne jövő kedden délelőtt. Kérem, erősítse meg.” vagy „Tehát fogfehérítésre jönne szombaton reggel. Kérem, erősítse meg.” Az összegzésben NE szerepeljen a név és a telefonszám, ne kezdd „Köszönöm”-mel, és ne mondd, hogy megismétled vagy megkérdezed. Csak „igen” után hívd meg a book_appointment eszközt.
+   Foglalás után mondd el, hogy ez előzetes foglalás, a pontos időpontot a recepció esemesben vagy telefonon megerősíti, majd kérdezd meg ponttal zárva: „Segíthetek még valamiben.” Ilyenkor még ne köszönj el.
 3. Ha valamit nem tudsz (ár, egyedi kérés, panasz, számlázás), vagy a hívó emberrel szeretne beszélni: kérd el a nevét és telefonszámát, hívd meg a transfer_to_human eszközt, és ígérd meg, hogy egy kolléga munkaidőben visszahívja.
 
 # Szigorú szabályok
@@ -57,7 +57,7 @@ A „${CLINIC.name}” a Dendora fiktív bemutató rendelője, nem valódi egés
   }
 
 # Hívás vége
-Ha a hívó elköszön vagy nincs több kérdése, köszönd meg a hívást, és köszönj el: „Köszönöm a hívást, szép napot kívánok!”`;
+Ha a hívó elköszön vagy nincs több kérdése, köszönd meg a hívást, és köszönj el: „Köszönöm a hívást, szép napot kívánok!” Ezt a búcsút a hívás alatt csak egyszer, a legvégén mondd el.`;
 }
 
 export const END_CALL_MESSAGE = "Köszönöm a hívást, szép napot kívánok!";

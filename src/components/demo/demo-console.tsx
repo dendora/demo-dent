@@ -79,6 +79,9 @@ function formatElapsed(seconds: number) {
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const noopSubscribe = () => () => {};
 
+// Anna is told to say "esemes" so the voice reads it naturally; on screen it is written "SMS".
+const written = (text: string) => text.replace(/\besemes(\p{L}*)/giu, (_, suffix: string) => (suffix ? `SMS-${suffix}` : "SMS"));
+
 export function DemoConsole({ firstMessage, vapi, suggestions, className }: DemoConsoleProps) {
   const [items, setItems] = useState<Item[]>([]);
   const [session, setSession] = useState<Session>("idle");
@@ -313,7 +316,15 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
         startTimer();
         setPhase("listening");
       });
-      client.on("speech-start", () => setPhase("speaking"));
+      // The greeting never arrives as a text event, so it is shown as soon as Anna starts speaking.
+      let greeted = false;
+      client.on("speech-start", () => {
+        setPhase("speaking");
+        if (!greeted) {
+          greeted = true;
+          addItem({ kind: "message", role: "assistant", text: firstMessage });
+        }
+      });
       client.on("speech-end", () => setPhase("listening"));
       client.on("message", (message: Record<string, unknown>) => {
         // User bubbles come from live transcripts; Anna's from the text sent to TTS, since STT of her own voice garbles names.
@@ -362,7 +373,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
       setError(`Nem sikerült a Vapi hívás: ${(err as Error).message}`);
       if (callIdRef.current === id) finishCall("Sikertelen hívás");
     }
-  }, [addItem, finishCall, resetConversation, vapi]);
+  }, [addItem, finishCall, firstMessage, resetConversation, vapi]);
 
   // ----- UI actions -------------------------------------------------------
 
@@ -403,6 +414,8 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
   };
 
   const inCall = session === "call";
+  // Text typed during a Vapi call previews as a live-transcript bubble until it is sent.
+  const liveTyped = inCall && engine === "vapi" ? input.trim() : "";
   const phaseLabel: Record<Phase, string> = {
     connecting: "Kapcsolás…",
     speaking: "Anna beszél",
@@ -491,7 +504,7 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                           : "rounded-bl-md bg-white/[0.06] text-foreground",
                       )}
                     >
-                      {item.text}
+                      {item.role === "assistant" ? written(item.text) : item.text}
                     </p>
                   </div>
                 ) : item.kind === "tool" ? (
@@ -502,10 +515,10 @@ export function DemoConsole({ firstMessage, vapi, suggestions, className }: Demo
                   </p>
                 ),
               )}
-              {interim && (
+              {(interim || liveTyped) && (
                 <div className="flex justify-end">
                   <p className="max-w-[85%] rounded-2xl rounded-br-md border border-dashed border-primary/50 px-3.5 py-2 text-[0.92rem] italic text-primary">
-                    {interim}…
+                    {interim || liveTyped}…
                   </p>
                 </div>
               )}

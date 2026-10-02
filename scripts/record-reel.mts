@@ -26,12 +26,13 @@ const LINES = [
     spoken: "Jó napot! Kovács Péter vagyok, fogkőlevételre szeretnék időpontot jövő kedd délelőttre. A számom nulla hat, harminc, nulla nulla nulla, nulla nulla nulla nulla.",
   },
   { typed: "Igen, pontosan.", spoken: "Igen, pontosan." },
-  { typed: "Köszönöm, viszonthallásra!", spoken: "Köszönöm, viszonthallásra!" },
+  { typed: "Nem, köszönöm.", spoken: "Nem, köszönöm." },
 ];
 
 interface State {
   videoPath: string;
   videoStart: number;
+  cursorStart?: number;
   callClick: number;
   callEnd: number;
   annaPath: string;
@@ -158,7 +159,42 @@ async function record(): Promise<State> {
         a[href="/demo"]:not(:first-child) { display: none !important; }`,
     });
     const callButton = page.getByLabel("Hívás indítása");
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(800);
+
+    // Visible cursor glides to the call button and taps it (html is zoomed 2×, so local px are half of viewport px).
+    const box = (await callButton.boundingBox())!;
+    const tx = box.x + box.width / 2;
+    const ty = box.y + box.height / 2;
+    await page.evaluate(() => {
+      const style = document.createElement("style");
+      style.textContent = "@keyframes tap{from{transform:translate(-50%,-50%) scale(.3);opacity:.9}to{transform:translate(-50%,-50%) scale(1.7);opacity:0}}";
+      document.head.appendChild(style);
+      const cursor = document.createElement("div");
+      cursor.id = "fake-cursor";
+      cursor.style.cssText =
+        "position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;transform-origin:3px 2px;transform:translate(440px,820px)";
+      cursor.innerHTML =
+        '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M3 2l7 18 2.6-7.4L20 10z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      document.body.appendChild(cursor);
+    });
+    const cursorStart = Date.now();
+    await page.waitForTimeout(500);
+    await page.evaluate(([x, y]) => {
+      const cursor = document.getElementById("fake-cursor")!;
+      cursor.style.transition = "transform 1100ms cubic-bezier(.45,0,.2,1)";
+      cursor.style.transform = `translate(${x / 2 - 3}px, ${y / 2 - 2}px)`;
+    }, [tx, ty]);
+    await page.waitForTimeout(1300);
+    await page.evaluate(([x, y]) => {
+      const cursor = document.getElementById("fake-cursor")!;
+      cursor.style.transition = "transform 120ms";
+      cursor.style.transform = `translate(${x / 2 - 3}px, ${y / 2 - 2}px) scale(.8)`;
+      const ring = document.createElement("div");
+      ring.style.cssText = `position:fixed;left:${x / 2}px;top:${y / 2}px;width:60px;height:60px;border-radius:50%;border:3px solid #0f7a63;z-index:2147483646;pointer-events:none;animation:tap 600ms ease-out forwards`;
+      document.body.appendChild(ring);
+      setTimeout(() => (cursor.style.opacity = "0"), 500);
+    }, [tx, ty]);
+    await page.waitForTimeout(180);
 
     const callClick = Date.now();
     await callButton.click();
@@ -167,10 +203,12 @@ async function record(): Promise<State> {
 
     const say = async (i: number) => {
       await page.waitForTimeout(500);
-      placed.push({ path: clips[i].path, at: Date.now() - videoStart });
-      await page.waitForTimeout(clips[i].ms + 250);
+      const spokenAt = Date.now();
+      placed.push({ path: clips[i].path, at: spokenAt - videoStart });
       const input = page.getByLabel("Üzenet Annának");
-      await input.fill(LINES[i].typed);
+      // The live preview bubble grows while the caller "speaks", and turns solid when sent.
+      await input.pressSequentially(LINES[i].typed, { delay: Math.max(10, (clips[i].ms * 0.8) / LINES[i].typed.length) });
+      await page.waitForTimeout(Math.max(0, spokenAt + clips[i].ms + 250 - Date.now()));
       await input.press("Enter");
       console.log(`✓ hívó: ${LINES[i].typed}`);
     };
@@ -203,7 +241,7 @@ async function record(): Promise<State> {
       el.closest("section")?.scrollIntoView({ block: "center", behavior: "smooth" }),
     );
     await page.waitForTimeout(4500);
-    state = { videoStart, callClick, callEnd, annaPath, annaStart: anna.start, clips: placed };
+    state = { videoStart, cursorStart, callClick, callEnd, annaPath, annaStart: anna.start, clips: placed };
   } catch (error) {
     await page.screenshot({ path: `${OUT}/fail.png` }).catch(() => undefined);
     throw error;
@@ -245,9 +283,9 @@ const CARDS = {
     <div style="position:relative">
       <div style="width:240px;height:240px;border-radius:50%;background:linear-gradient(135deg,#86e3c8,#3fae93);display:flex;align-items:center;justify-content:center;font-family:${serif};font-size:150px;color:#0b1412;margin-bottom:70px">A</div>
       <h1 style="font-family:${serif};font-weight:500;font-size:116px;line-height:1.02;margin:0 0 44px;letter-spacing:-.02em">Ez a recepci\u00f3s nem ember.</h1>
-      <p style="font-size:48px;line-height:1.35;color:#5c6b66;margin:0">Anna magyarul veszi fel a telefont, bármilyen vállalkozásnál. Itt egy kitalált fogászat recepciósa. Valódi hívás, rövidítve.</p>
+      <p style="font-size:48px;line-height:1.35;color:#5c6b66;margin:0">Anna magyarul veszi fel a telefont, bármilyen vállalkozásnál. Itt egy kitalált fogászat recepciósa.</p>
     </div>
-    <div style="position:relative;font-size:32px;line-height:1.35;color:#5c6b66;border-top:2px solid rgba(16,32,28,.12);padding-top:28px">A rendel\u0151 kital\u00e1lt. A h\u00edv\u00f3 hangja gener\u00e1lt, Anna \u00e9l\u0151ben v\u00e1laszol.</div>`),
+    <div style="position:relative;font-size:32px;line-height:1.35;color:#5c6b66;border-top:2px solid rgba(16,32,28,.12);padding-top:28px">A rendelő kitalált. A hívó hangja generált, Anna élőben válaszol; a szüneteket kivágtuk.</div>`),
   outro: cardShell(`
     ${label("Dendora \u00b7 AI recepci\u00f3s")}
     <div style="position:relative">
@@ -289,7 +327,8 @@ async function renderCards() {
 
 async function assemble(s: State) {
   const annaAt = Math.max(0, (s.annaStart - s.videoStart) / 1000);
-  const trim = Math.max(0, (s.callClick - s.videoStart) / 1000 - 0.8);
+  const trim = Math.max(0, ((s.cursorStart ?? s.callClick - 800) - s.videoStart) / 1000 - 0.4);
+  const clickAt = (s.callClick - s.videoStart) / 1000 - trim;
 
   const inputs = ["-i", s.videoPath, "-i", s.annaPath, ...s.clips.flatMap((c) => ["-i", c.path])];
   // Both voices are levelled to the same loudness; ElevenLabs clips are much quieter than Anna's call audio.
@@ -317,7 +356,7 @@ async function assemble(s: State) {
   const cuts = starts
     .map((start, i) => ({ start, end: ends[i] ?? Infinity }))
     .filter((c) => c.end <= callEndAt)
-    .map((c, i) => (i === 0 && c.start < 0.1 ? { start: 1.2, end: c.end - 0.4 } : { start: c.start + 0.3, end: c.end - 0.3 }))
+    .map((c, i) => (i === 0 && c.start < 0.1 ? { start: clickAt + 1.2, end: c.end - 0.4 } : { start: c.start + 0.3, end: c.end - 0.3 }))
     .filter((c) => c.end > c.start);
   const keep = cuts.map((c) => `between(t,${c.start.toFixed(3)},${c.end.toFixed(3)})`).join("+") || "0";
 

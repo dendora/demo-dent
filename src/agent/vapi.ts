@@ -1,5 +1,5 @@
 import { CLINIC } from "./clinic";
-import { buildFirstMessage, buildSystemPrompt, END_CALL_MESSAGE } from "./prompt";
+import { buildFirstMessage, buildSystemPrompt } from "./prompt";
 import { TOOL_DEFINITIONS } from "./tools";
 
 export interface VapiBuildOptions {
@@ -48,6 +48,8 @@ export function buildVapiAssistant(options: VapiBuildOptions = {}) {
           language: "hu",
           stability: 0.5,
           similarityBoost: 0.75,
+          // Sentence-level chunks keep the intonation of a sentence in one piece; comma splits made it rise mid-sentence.
+          chunkPlan: { enabled: true, minCharacters: 30, punctuationBoundaries: [".", "!", "?"] },
         }
       : { provider: "azure", voiceId: options.azureVoiceId || "hu-HU-NoemiNeural" };
 
@@ -100,7 +102,10 @@ export function buildVapiAssistant(options: VapiBuildOptions = {}) {
     },
     voice,
     transcriber,
-    endCallMessage: END_CALL_MESSAGE,
+    // The history keeps the model's own text, not the speech-to-text of Anna's voice (which garbled it).
+    modelOutputInMessagesEnabled: true,
+    // Empty on purpose: PATCH keeps old fields, and a fixed farewell on top of the model's own made Anna say it twice.
+    endCallMessage: "",
     endCallPhrases: ["szép napot kívánok", "viszonthallásra"],
     maxDurationSeconds: 300,
     artifactPlan: { recordingEnabled: Boolean(options.recordingEnabled) },
