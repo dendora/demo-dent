@@ -110,7 +110,9 @@ async function record(): Promise<State> {
   // Start with a clean log so the on-screen block shows only this take.
   await writeFile("data/bookings.jsonl", "");
 
+  // System Chrome (auto-updated by apt): Playwright's bundled Chromium lags security fixes.
   const browser = await chromium.launch({
+    channel: "chrome",
     args: [
       "--use-fake-ui-for-media-stream",
       "--use-fake-device-for-media-stream",
