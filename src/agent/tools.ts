@@ -1,6 +1,5 @@
 import { CLINIC, DAY_LABELS, type DayKey } from "./clinic";
 import { budapestClock, describeDay, isOpenAt } from "./hours";
-import { notifyPractice } from "./notify";
 import { appendLog } from "./store";
 
 export type ToolName = "get_hours" | "book_appointment" | "transfer_to_human";
@@ -110,7 +109,6 @@ export async function bookAppointment(args: Record<string, unknown>, source = "w
       status: "pending_confirmation",
     },
   });
-  await notifyPractice(entry);
   return {
     ok: true,
     bookingId: entry.id,
@@ -130,7 +128,6 @@ export async function transferToHuman(args: Record<string, unknown>, source = "w
       status: "callback_requested",
     },
   });
-  await notifyPractice(entry);
   return {
     ok: true,
     ticketId: entry.id,
