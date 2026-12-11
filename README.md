@@ -2,13 +2,11 @@
 
 **Anna – magyar nyelvű AI telefonos recepciós (demó)**
 
-> English: a Hungarian-speaking AI phone receptionist for a fictional dental clinic (Vapi, Twilio, Deepgram, ElevenLabs or Azure TTS, LLM tool calling). Runs offline without any keys. [Short English summary below](#english-short).
-
-🎬 **Demó videó / Demo video:** [demo-dent-reel.mp4](https://github.com/dendora/demo-dent/releases/download/v1.0/demo-dent-reel.mp4) (Facebook Reel, valódi hívás Annával / a real call with Anna)
-
 https://github.com/user-attachments/assets/22ad12d5-5eed-4b74-93da-8d73a82b5eea
 
-> GitHub: [github.com/dendora/demo-dent](https://github.com/dendora/demo-dent)
+🎬 Facebook Reel, valódi hívás Annával / a real call with Anna · [letöltés / download](https://github.com/dendora/demo-dent/releases/download/v1.0/demo-dent-reel.mp4)
+
+> English: a Hungarian-speaking AI phone receptionist for a fictional dental clinic (Vapi, Twilio, Deepgram, ElevenLabs or Azure TTS, LLM tool calling). Runs offline without any keys. [Short English summary below](#english-short).
 
 Működő MVP a Dendora Facebook Reels / poszt kampányához. **Anna** a **„Dendora Demo Dent”** AI recepciósa. Ez egy fiktív bemutató fogászat (Fiktív demó · nem valódi rendelő), a címe is kitalált: 9999 Budapest, Demó utca 1. Magyarul beszél, időpontot egyeztet, elmondja a nyitvatartást, válaszol a gyakori kérdésekre, ha valamit nem tud, visszahívást ígér, és **nem ad orvosi tanácsot**.
 
